@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>DATAFLOW IA | Transforma tu Negocio con Inteligencia Artificial</title>
+<meta name="description" content="Potencia tu marca, comunidad y ventas con IA, streaming profesional y publicidad inteligente. La revolución digital está aquí.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Inter', sans-serif;
+    background:#050816;
+    color:#f1f5f9;
+    overflow-x:hidden;
+    line-height:1.6;
+    position:relative;
+}
+
+/* ===== FONDOS DINÁMICOS ANIMADOS ===== */
+
+.bg-orb{
+    position:fixed;
+    border-radius:50%;
+    filter:blur(80px);
+    z-index:-1;
+    animation:floatOrb 12s ease-in-out infinite;
+}
+
+.bg-orb-1{
+    width:600px;
+    height:600px;
+    background:rgba(0,229,255,0.08);
+    top:-150px;
+    right:-100px;
+    animation-delay:0s;
+}
+
+.bg-orb-2{
+    width:500px;
+    height:500px;
+    background:rgba(168,85,247,0.08);
+    bottom:-100px;
+    left:-100px;
+    animation-delay:-4s;
+}
+
+.bg-orb-3{
+    width:400px;
+    height:400px;
+    background:rgba(236,72,153,0.06);
+    top:50%;
+    left:50%;
+    animation-delay:-8s;
+}
+
+@keyframes floatOrb{
+    0%,100%{ transform:translate(0,0) scale(1); }
+    33%{ transform:translate(30px,-30px) scale(1.05); }
+    66%{ transform:translate(-20px,20px) scale(0.95); }
+}
+
+/* ===== PARTICULAS ===== */
+
+.particles{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    z-index:0;
+    overflow:hidden;
+}
+
+.particle{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:rgba(103,232,249,0.4);
+    border-radius:50%;
+    animation:particleFloat 15s linear infinite;
+}
+
+@keyframes particleFloat{
+    0%{ transform:translateY(100vh) rotate(0deg); opacity:0; }
+    10%{ opacity:1; }
+    90%{ opacity:1; }
+    100%{ transform:translateY(-10vh) rotate(720deg); opacity:0; }
+}
+
+/* ===== HEADER ===== */
+
+.header{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 40px;
+    z-index:999;
+    backdrop-filter:blur(20px);
+    background:rgba(5,8,22,0.6);
+    border-bottom:1px solid rgba(255,255,255,0.06);
+    transition:all 0.3s ease;
+}
+
+.header.scrolled{
+    padding:14px 40px;
+    background:rgba(5,8,22,0.85);
+}
+
+.logo{
+    font-size:1.4rem;
+    font-weight:900;
+    letter-spacing:3px;
+    color:#00E5FF;
+    text-transform:uppercase;
+    transition:0.4s ease;
+    cursor:default;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.logo-icon{
+    width:36px;
+    height:36px;
+    background:linear-gradient(135deg,#00E5FF,#a855f7);
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.1rem;
+}
+
+.logo:hover{
+    text-shadow:0 0 25px rgba(0,229,255,0.8);
+}
+
+.nav-links{
+    display:flex;
+    gap:32px;
+    align-items:center;
+}
+
+.nav-links a{
+    color:#94a3b8;
+    text-decoration:none;
+    font-size:0.9rem;
+    font-weight:500;
+    letter-spacing:0.5px;
+    transition:0.3s ease;
+    position:relative;
+}
+
+.nav-links a:hover{
+    color:#00E5FF;
+}
+
+.nav-links a::after{
+    content:'';
+    position:absolute;
+    bottom:-4px;
+    left:0;
+    width:0;
+    height:2px;
+    background:linear-gradient(90deg,#00E5FF,#a855f7);
+    transition:width 0.3s ease;
+}
+
+.nav-links a:hover::after{
+    width:100%;
+}
+
+.cta-nav{
+    background:linear-gradient(135deg,#00E5FF,#0099cc);
+    color:#050816 !important;
+    padding:10px 24px;
+    border-radius:30px;
+    font-weight:700 !important;
+    transition:0.3s ease;
+    box-shadow:0 4px 20px rgba(0,229,255,0.3);
+}
+
+.cta-nav:hover{
+    transform:translateY(-2px);
+    box-shadow:0 6px 30px rgba(0,229,255,0.5);
+}
+
+.cta-nav::after{
+    display:none !important;
+}
+
+/* ===== HERO ===== */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:140px 20px 80px;
+    position:relative;
+}
+
+.hero-content{
+    max-width:1000px;
+    animation:fadeUp 1s ease;
+    position:relative;
+    z-index:2;
+}
+
+.tag{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:10px 24px;
+    border-radius:40px;
+    border:1px solid rgba(0,229,255,0.3);
+    background:rgba(0,229,255,0.06);
+    backdrop-filter:blur(10px);
+    color:#67e8f9;
+    margin-bottom:32px;
+    font-size:13px;
+    letter-spacing:1.5px;
+    font-weight:600;
+    text-transform:uppercase;
+}
+
+.tag-dot{
+    width:8px;
+    height:8px;
+    background:#00E5FF;
+    border-radius:50%;
+    animation:pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse{
+    0%,100%{ opacity:1; transform:scale(1); }
+    50%{ opacity:0.5; transform:scale(1.2); }
+}
+
+h1{
+    font-size:clamp(2.8rem,7vw,5.5rem);
+    line-height:1.05;
+    margin-bottom:28px;
+    font-weight:900;
+    background:linear-gradient(90deg,#ffffff,#67e8f9,#a855f7,#ec4899);
+    background-size:300% 300%;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation:gradientShift 8s ease infinite;
+}
+
+@keyframes gradientShift{
+    0%,100%{ background-position:0% 50%; }
+    50%{ background-position:100% 50%; }
+}
+
+.subtitle{
+    font-size:1.25rem;
+    color:#94a3b8;
+    max-width:750px;
+    margin:0 auto 40px;
+    line-height:1.7;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:16px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-bottom:60px;
+}
+
+.btn-primary{
+    background:linear-gradient(135deg,#00E5FF,#0099cc);
+    color:#050816;
+    padding:16px 36px;
+    border-radius:50px;
+    font-weight:700;
+    font-size:1rem;
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    transition:0.3s ease;
+    box-shadow:0 6px 30px rgba(0,229,255,0.35);
+    border:none;
+    cursor:pointer;
+}
+
+.btn-primary:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 40px rgba(0,229,255,0.5);
+}
+
+.btn-secondary{
+    background:rgba(255,255,255,0.06);
+    color:#f1f5f9;
+    padding:16px 36px;
+    border-radius:50px;
+    font-weight:600;
+    font-size:1rem;
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    transition:0.3s ease;
+    border:1px solid rgba(255,255,255,0.12);
+    backdrop-filter:blur(10px);
+    cursor:pointer;
+}
+
+.btn-secondary:hover{
+    background:rgba(255,255,255,0.1);
+    border-color:rgba(0,229,255,0.4);
+    transform:translateY(-3px);
+}
+
+/* Stats bar */
+.hero-stats{
+    display:flex;
+    justify-content:center;
+    gap:50px;
+    flex-wrap:wrap;
+    padding:30px;
+    background:rgba(255,255,255,0.03);
+    border:1px solid rgba(255,255,255,0.06);
+    border-radius:20px;
+    backdrop-filter:blur(10px);
+    max-width:700px;
+    margin:0 auto;
+}
+
+.stat-item{
+    text-align:center;
+}
+
+.stat-number{
+    font-size:2rem;
+    font-weight:800;
+    color:#00E5FF;
+    display:block;
+}
+
+.stat-label{
+    font-size:0.8rem;
+    color:#64748b;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    margin-top:4px;
+}
+
+/* ===== SECTIONS ===== */
+
+.section{
+    max-width:1200px;
+    margin:auto;
+    padding:0 20px 100px;
+    position:relative;
+    z-index:2;
+}
+
+.section-header{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.section-tag{
+    display:inline-block;
+    padding:6px 18px;
+    border-radius:30px;
+    background:rgba(0,229,255,0.08);
+    border:1px solid rgba(0,229,255,0.2);
+    color:#67e8f9;
+    font-size:0.8rem;
+    font-weight:600;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    margin-bottom:16px;
+}
+
+.section-title{
+    font-size:clamp(2rem,4vw,3rem);
+    font-weight:800;
+    color:white;
+    margin-bottom:16px;
+}
+
+.section-desc{
+    color:#94a3b8;
+    font-size:1.1rem;
+    max-width:600px;
+    margin:0 auto;
+}
+
+/* ===== FEATURE CARDS ===== */
+
+.features-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:24px;
+}
+
+.feature-card{
+    background:rgba(255,255,255,0.03);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:24px;
+    padding:36px 28px;
+    transition:0.4s ease;
+    position:relative;
+    overflow:hidden;
+}
+
+.feature-card::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:3px;
+    background:linear-gradient(90deg,#00E5FF,#a855f7);
+    transform:scaleX(0);
+    transform-origin:left;
+    transition:transform 0.4s ease;
+}
+
+.feature-card:hover{
+    border-color:rgba(103,232,249,0.3);
+    transform:translateY(-6px);
+    box-shadow:0 20px 50px rgba(0,0,0,0.3);
+    background:rgba(255,255,255,0.05);
+}
+
+.feature-card:hover::before{
+    transform:scaleX(1);
+}
+
+.feature-icon{
+    width:56px;
+    height:56px;
+    background:linear-gradient(135deg,rgba(0,229,255,0.15),rgba(168,85,247,0.15));
+    border-radius:16px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.6rem;
+    margin-bottom:20px;
+    border:1px solid rgba(0,229,255,0.2);
+}
+
+.feature-title{
+    font-size:1.2rem;
+    font-weight:700;
+    color:white;
+    margin-bottom:12px;
+}
+
+.feature-desc{
+    color:#94a3b8;
+    font-size:0.95rem;
+    line-height:1.7;
+}
+
+.feature-list{
+    list-style:none;
+    margin-top:16px;
+}
+
+.feature-list li{
+    color:#cbd5e1;
+    font-size:0.9rem;
+    padding:6px 0;
+    padding-left:24px;
+    position:relative;
+}
+
+.feature-list li::before{
+    content:'✓';
+    position:absolute;
+    left:0;
+    color:#00E5FF;
+    font-weight:700;
+}
+
+/* ===== ACCORDION MEJORADO ===== */
+
+.accordion{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+    max-width:900px;
+    margin:0 auto;
+}
+
+.accordion-item{
+    background:rgba(255,255,255,0.03);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:20px;
+    overflow:hidden;
+    backdrop-filter:blur(12px);
+    transition:0.4s ease;
+}
+
+.accordion-item:hover{
+    border-color:rgba(103,232,249,0.25);
+}
+
+.accordion-header{
+    padding:24px 28px;
+    cursor:pointer;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    transition:0.3s ease;
+}
+
+.accordion-header:hover{
+    background:rgba(255,255,255,0.02);
+}
+
+.accordion-title{
+    font-size:1.1rem;
+    font-weight:700;
+    color:#e2e8f0;
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.accordion-icon-wrap{
+    width:36px;
+    height:36px;
+    background:rgba(0,229,255,0.1);
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:0.4s ease;
+    flex-shrink:0;
+}
+
+.accordion-icon{
+    font-size:1.3rem;
+    color:#00E5FF;
+    transition:0.4s ease;
+    font-weight:300;
+}
+
+.accordion-content{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height 0.5s cubic-bezier(0.4,0,0.2,1), padding 0.5s ease;
+    padding:0 28px;
+}
+
+.accordion-content-inner{
+    padding-bottom:24px;
+    color:#94a3b8;
+    line-height:1.8;
+}
+
+.accordion-content-inner p{
+    margin-bottom:14px;
+}
+
+.accordion-content-inner ul{
+    padding-left:0;
+    list-style:none;
+    margin-bottom:16px;
+}
+
+.accordion-content-inner li{
+    padding:6px 0 6px 28px;
+    position:relative;
+    color:#cbd5e1;
+}
+
+.accordion-content-inner li::before{
+    content:'▸';
+    position:absolute;
+    left:8px;
+    color:#a855f7;
+    font-weight:700;
+}
+
+.accordion-item.active .accordion-content{
+    max-height:600px;
+    padding-bottom:4px;
+}
+
+.accordion-item.active .accordion-icon{
+    transform:rotate(45deg);
+}
+
+.accordion-item.active .accordion-icon-wrap{
+    background:rgba(0,229,255,0.2);
+}
+
+/* ===== CTA SECTION ===== */
+
+.cta-section{
+    padding:100px 20px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+}
+
+.cta-section::before{
+    content:'';
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:800px;
+    height:800px;
+    background:radial-gradient(circle,rgba(0,229,255,0.08) 0%,transparent 70%);
+    z-index:0;
+}
+
+.cta-box{
+    max-width:800px;
+    margin:0 auto;
+    padding:60px 40px;
+    background:rgba(255,255,255,0.03);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:32px;
+    backdrop-filter:blur(20px);
+    position:relative;
+    z-index:2;
+}
+
+.cta-box h2{
+    font-size:clamp(1.8rem,4vw,2.8rem);
+    font-weight:800;
+    color:white;
+    margin-bottom:16px;
+}
+
+.cta-box p{
+    color:#94a3b8;
+    font-size:1.1rem;
+    margin-bottom:32px;
+    max-width:500px;
+    margin-left:auto;
+    margin-right:auto;
+}
+
+/* ===== QUOTE ===== */
+
+.quote{
+    padding:100px 20px;
+    text-align:center;
+    position:relative;
+}
+
+.quote-mark{
+    font-size:5rem;
+    color:rgba(0,229,255,0.2);
+    line-height:0;
+    margin-bottom:20px;
+    font-family:serif;
+}
+
+.quote h2{
+    font-size:clamp(1.6rem,4vw,2.6rem);
+    max-width:800px;
+    margin:auto;
+    line-height:1.4;
+    font-weight:700;
+    color:#e2e8f0;
+    font-style:italic;
+}
+
+.quote span{
+    color:#67e8f9;
+    font-weight:800;
+    font-style:normal;
+}
+
+.quote-author{
+    margin-top:24px;
+    color:#64748b;
+    font-size:0.95rem;
+}
+
+/* ===== FOOTER ===== */
+
+.footer{
+    padding:60px 20px 40px;
+    text-align:center;
+    border-top:1px solid rgba(255,255,255,0.06);
+    background:rgba(255,255,255,0.01);
+    backdrop-filter:blur(10px);
+    position:relative;
+    z-index:2;
+}
+
+.footer-brand{
+    font-size:1.3rem;
+    font-weight:900;
+    color:#00E5FF;
+    margin-bottom:8px;
+    letter-spacing:3px;
+}
+
+.footer-tagline{
+    color:#64748b;
+    font-size:0.9rem;
+    margin-bottom:24px;
+}
+
+.footer-links{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    flex-wrap:wrap;
+    margin-bottom:24px;
+}
+
+.footer-links a{
+    color:#94a3b8;
+    text-decoration:none;
+    font-size:0.9rem;
+    transition:0.3s ease;
+}
+
+.footer-links a:hover{
+    color:#00E5FF;
+}
+
+.footer-contact{
+    color:#64748b;
+    margin-bottom:20px;
+    line-height:1.8;
+    font-size:0.9rem;
+}
+
+.footer-social{
+    display:flex;
+    justify-content:center;
+    gap:16px;
+    margin-bottom:24px;
+}
+
+.social-icon{
+    width:42px;
+    height:42px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#94a3b8;
+    text-decoration:none;
+    font-size:1.1rem;
+    transition:0.3s ease;
+}
+
+.social-icon:hover{
+    background:rgba(0,229,255,0.1);
+    border-color:rgba(0,229,255,0.3);
+    color:#00E5FF;
+    transform:translateY(-3px);
+}
+
+.footer-copy{
+    color:#475569;
+    font-size:0.8rem;
+}
+
+/* ===== ANIMACIONES ===== */
+
+@keyframes fadeUp{
+    from{ opacity:0; transform:translateY(40px); }
+    to{ opacity:1; transform:translateY(0); }
+}
+
+.fade-in{
+    opacity:0;
+    transform:translateY(30px);
+    transition:opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-in.visible{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media(max-width:768px){
+    .header{
+        padding:16px 20px;
+    }
+    .nav-links{
+        display:none;
+    }
+    .hero{
+        padding-top:120px;
+        padding-bottom:60px;
+    }
+    .hero-stats{
+        gap:24px;
+        padding:20px;
+    }
+    .stat-number{ font-size:1.6rem; }
+    .accordion-header{ padding:20px 22px; }
+    .accordion-title{ font-size:1rem; }
+    .cta-box{ padding:40px 24px; }
+    .features-grid{ grid-template-columns:1fr; }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- FONDOS -->
+<div class="bg-orb bg-orb-1"></div>
+<div class="bg-orb bg-orb-2"></div>
+<div class="bg-orb bg-orb-3"></div>
+
+<!-- PARTICULAS -->
+<div class="particles" id="particles"></div>
+
+<!-- HEADER -->
+<header class="header" id="header">
+    <div class="logo">
+        <div class="logo-icon">◆</div>
+        DATAFLOW IA
+    </div>
+    <nav class="nav-links">
+        <a href="#servicios">Servicios</a>
+        <a href="#soluciones">Soluciones</a>
+        <a href="#experiencia">Experiencia</a>
+        <a href="#contacto" class="cta-nav">Empezar Ahora</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="tag">
+            <span class="tag-dot"></span>
+            IA • Streaming • Comunidad • Publicidad
+        </div>
+        <h1>
+            Transforma tu Negocio<br>con Inteligencia Artificial
+        </h1>
+        <p class="subtitle">
+            Potencia tu marca, construye comunidad y multiplica tus ventas con tecnología de vanguardia. 
+            De la radio tradicional al futuro digital.
+        </p>
+        <div class="hero-buttons">
+            <a href="#contacto" class="btn-primary">
+                🚀 Comenzar Transformación
+            </a>
+            <a href="#servicios" class="btn-secondary">
+                📋 Ver Servicios
+            </a>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-item">
+                <span class="stat-number">Apps</span>
+                <span class="stat-label">Nativas & Web</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">IA</span>
+                <span class="stat-label">Potenciada</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">24/7</span>
+                <span class="stat-label">Streaming</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">∞</span>
+                <span class="stat-label">Alcance</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="section" id="servicios">
+    <div class="section-header fade-in">
+        <div class="section-tag">Nuestros Servicios</div>
+        <h2 class="section-title">Todo lo que necesitas para crecer</h2>
+        <p class="section-desc">Soluciones integrales diseñadas para llevar tu marca al siguiente nivel digital.</p>
+    </div>
+    <div class="features-grid">
+        <div class="feature-card fade-in">
+            <div class="feature-icon">🤖</div>
+            <h3 class="feature-title">Inteligencia Artificial</h3>
+            <p class="feature-desc">Automatización inteligente, análisis predictivo y asistentes virtuales que trabajan por ti 24/7.</p>
+            <ul class="feature-list">
+                <li>Chatbots conversacionales</li>
+                <li>Análisis de datos en tiempo real</li>
+                <li>Personalización automática</li>
+                <li>Predicción de tendencias</li>
+            </ul>
+        </div>
+        <div class="feature-card fade-in">
+            <div class="feature-icon">📡</div>
+            <h3 class="feature-title">Streaming Profesional</h3>
+            <p class="feature-desc">Transmite tu contenido en vivo con calidad broadcast. Multiplataforma y sin interrupciones.</p>
+            <ul class="feature-list">
+                <li>Transmisión HD/4K</li>
+                <li>Multiplataforma simultánea</li>
+                <li>Chat interactivo en vivo</li>
+                <li>Monetización integrada</li>
+            </ul>
+        </div>
+        <div class="feature-card fade-in">
+            <div class="feature-icon">👥</div>
+            <h3 class="feature-title">Comunidad & Engagement</h3>
+            <p class="feature-desc">Construye una audiencia leal con herramientas de interacción, gamificación y contenido exclusivo.</p>
+            <ul class="feature-list">
+                <li>Foros y grupos privados</li>
+                <li>Sistemas de recompensas</li>
+                <li>Contenido exclusivo</li>
+                <li>Newsletter automatizado</li>
+            </ul>
+        </div>
+        <div class="feature-card fade-in">
+            <div class="feature-icon">📢</div>
+            <h3 class="feature-title">Publicidad Inteligente</h3>
+            <p class="feature-desc">Campañas publicitarias optimizadas por IA que maximizan ROI y llegan exactamente a tu audiencia ideal.</p>
+            <ul class="feature-list">
+                <li>Segmentación avanzada</li>
+                <li>Retargeting automático</li>
+                <li>A/B testing inteligente</li>
+                <li>Reportes en tiempo real</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- SOLUCIONES -->
+<section class="section" id="soluciones">
+    <div class="section-header fade-in">
+        <div class="section-tag">Soluciones</div>
+        <h2 class="section-title">¿Cómo lo hacemos?</h2>
+        <p class="section-desc">Desde la estrategia hasta la ejecución, te acompañamos en cada paso.</p>
+    </div>
+    <div class="accordion">
+        <div class="accordion-item fade-in">
+            <div class="accordion-header">
+                <div class="accordion-title">
+                    <span>🎯</span> Estrategia Digital con IA
+                </div>
+                <div class="accordion-icon-wrap">
+                    <span class="accordion-icon">+</span>
+                </div>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-content-inner">
+                    <p>Analizamos tu mercado con herramientas de IA para diseñar una estrategia digital personalizada que maximice tu alcance y conversión.</p>
+                    <ul>
+                        <li>Auditoría digital completa</li>
+                        <li>Análisis de competencia con IA</li>
+                        <li>Definición de KPIs inteligentes</li>
+                        <li>Mapa de contenido automatizado</li>
+                    </ul>
+                    <p>Transformamos datos en decisiones estratégicas que impulsan resultados medibles.</p>
+                </div>
+            </div>
+        </div>
+        <div class="accordion-item fade-in">
+            <div class="accordion-header">
+                <div class="accordion-title">
+                    <span>📡</span> Infraestructura de Streaming
+                </div>
+                <div class="accordion-icon-wrap">
+                    <span class="accordion-icon">+</span>
+                </div>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-content-inner">
+                    <p>Implementamos infraestructura de streaming de clase mundial para que tu contenido llegue a cualquier dispositivo, en cualquier lugar.</p>
+                    <ul>
+                        <li>Servidores CDN globales</li>
+                        <li>Latencia ultra-baja</li>
+                        <li>Escalabilidad automática</li>
+                        <li>Integración con redes sociales</li>
+                    </ul>
+                    <p>Tu audiencia no espera. Nosotros tampoco.</p>
+                </div>
+            </div>
+        </div>
+        <div class="accordion-item fade-in">
+            <div class="accordion-header">
+                <div class="accordion-title">
+                    <span>📱</span> Apps a Desarrollar
+                </div>
+                <div class="accordion-icon-wrap">
+                    <span class="accordion-icon">+</span>
+                </div>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-content-inner">
+                    <p>Desarrollamos aplicaciones nativas y web personalizadas que conectan tu marca con tu audiencia en cualquier dispositivo.</p>
+                    <ul>
+                        <li>iOS & Android nativas</li>
+                        <li>Progressive Web Apps (PWA)</li>
+                        <li>Integración con IA y streaming</li>
+                        <li>Notificaciones push inteligentes</li>
+                        <li>Monetización in-app</li>
+                    </ul>
+                    <p>Tu app, tu reglas, tu comunidad.</p>
+                </div>
+            </div>
+        </div>
+        <div class="accordion-item fade-in">
+            <div class="accordion-header">
+                <div class="accordion-title">
+                    <span>💰</span> Monetización & Publicidad
+                </div>
+                <div class="accordion-icon-wrap">
+                    <span class="accordion-icon">+</span>
+                </div>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-content-inner">
+                    <p>Convierte tu audiencia en ingresos con modelos de monetización optimizados y campañas publicitarias que realmente funcionan.</p>
+                    <ul>
+                        <li>Programática avanzada</li>
+                        <li>Patrocinios inteligentes</li>
+                        <li>Modelos de suscripción</li>
+                        <li>Análisis de conversión en tiempo real</li>
+                    </ul>
+                    <p>Cada clic cuenta. Cada impresión importa.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contacto">
+    <div class="cta-box fade-in">
+        <h2>¿Listo para transformar tu marca?</h2>
+        <p>Únete a las empresas que ya están usando IA, streaming y publicidad inteligente para crecer exponencialmente.</p>
+        <div class="hero-buttons" style="margin-bottom:0;">
+            <a href="mailto:contacto@dataflowia.com?subject=Solicitud%20de%20Demo%20Gratis&body=Hola%20DATAFLOW%20IA,%0A%0AMe%20interesa%20solicitar%20una%20demo%20gratis%20de%20sus%20servicios.%0A%0AMi%20nombre:%20%0AMi%20empresa:%20%0AMi%20teléfono:%20%0A%0ASaludos," class="btn-primary">
+                ✉️ Solicitar Demo Gratis
+            </a>
+            <a href="https://wa.me/56951291567?text=Hola%20DATAFLOW%20IA,%20me%20interesa%20solicitar%20una%20demo%20gratis%20de%20sus%20servicios." class="btn-secondary" target="_blank" rel="noopener">
+                💬 Hablar por WhatsApp
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- RADIO CTA -->
+<section class="quote">
+    <div class="quote-mark">📻</div>
+    <h2 class="fade-in">
+        Visita <span>dataflowia.com</span> y haz clic en<br>
+        <span>'Comenzar Transformación'.</span><br>
+        En 30 segundos tendrás tu demo gratis lista.
+    </h2>
+    <p class="quote-author fade-in">— Escuchaste esto en la radio. Ahora es tu turno.</p>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-brand">DATAFLOW IA</div>
+    <div class="footer-tagline">Del analógico al digital. Del presente al futuro.</div>
+    <div class="footer-links">
+        <a href="#servicios">Servicios</a>
+        <a href="#soluciones">Soluciones</a>
+        <a href="#experiencia">Experiencia</a>
+        <a href="#contacto">Contacto</a>
+    </div>
+    <div class="footer-social">
+        <a href="#" class="social-icon" title="Instagram">📷</a>
+        <a href="#" class="social-icon" title="LinkedIn">💼</a>
+        <a href="#" class="social-icon" title="YouTube">▶️</a>
+        <a href="#" class="social-icon" title="Twitter">🐦</a>
+    </div>
+    <div class="footer-contact">
+        www.dataflowia.com<br>
+        contacto@dataflowia.com
+    </div>
+    <div class="footer-copy">
+        © 2026 DATAFLOW IA. Todos los derechos reservados.
+    </div>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+
+// Header scroll effect
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+    if(window.scrollY > 50){
+        header.classList.add('scrolled');
+    } else {
+        header.classList.remove('scrolled');
+    }
+});
+
+// Particles
+const particlesContainer = document.getElementById('particles');
+for(let i = 0; i < 30; i++){
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = (10 + Math.random() * 20) + 's';
+    p.style.animationDelay = (Math.random() * 15) + 's';
+    p.style.width = (2 + Math.random() * 3) + 'px';
+    p.style.height = p.style.width;
+    p.style.opacity = 0.3 + Math.random() * 0.5;
+    particlesContainer.appendChild(p);
+}
+
+// Accordion
+const items = document.querySelectorAll('.accordion-item');
+items.forEach(item => {
+    const header = item.querySelector('.accordion-header');
+    header.addEventListener('click', () => {
+        const isActive = item.classList.contains('active');
+        // Close all
+        items.forEach(i => i.classList.remove('active'));
+        // Toggle current
+        if(!isActive){
+            item.classList.add('active');
+        }
+    });
+});
+
+// Fade in on scroll
+const fadeElements = document.querySelectorAll('.fade-in');
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting){
+            entry.target.classList.add('visible');
+        }
+    });
+}, { threshold: 0.1 });
+
+fadeElements.forEach(el => observer.observe(el));
+
+// Smooth scroll for nav links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e){
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if(target){
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    });
+});
+
+</script>
+
+</body>
+</html>
